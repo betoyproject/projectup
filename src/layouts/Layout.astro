@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	noindex?: boolean;
+}
+
+const {
+	title = 'Projectup Lab — Product Design & Development',
+	description = 'Projectup is a small product-development startup and innovation lab creating useful, accessible, and practical digital products.',
+	canonical = 'https://projectup.vercel.app/',
+	noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://projectup.vercel.app';
+const ogImage = `${siteUrl}/projectup.svg`;
+const organizationSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: 'Projectup Lab',
+	url: siteUrl,
+	logo: ogImage,
+	description,
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
+		<meta name="theme-color" content="#60A5FA" />
+		<link rel="icon" type="image/svg+xml" href="/projectup.svg" />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Projectup Lab" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>

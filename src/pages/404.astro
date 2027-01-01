@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Page Not Found — Projectup Lab"
+	description="The page you requested could not be found."
+	canonical="https://projectup.vercel.app/"
+	noindex
+>
+	<main class="flex min-h-screen items-center justify-center bg-neutral-950 px-5 text-white">
+		<div class="max-w-2xl text-center">
+			<div class="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl">
+				<img src="/projectup.svg" alt="" width="52" height="52" />
+			</div>
+			<p class="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-[#60A5FA]">404 / Page not found</p>
+			<h1 class="mt-5 text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">This page took a wrong turn.</h1>
+			<p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-neutral-400">The page may have moved, changed, or never existed. Return to Projectup Lab and continue exploring.</p>
+			<a href="/" class="mt-9 inline-flex h-12 items-center justify-center rounded-lg bg-[#60A5FA] px-6 text-sm font-semibold text-neutral-950 transition hover:bg-[#3B82F6] hover:text-white">
+				Back to Projectup Lab
+				<svg class="ml-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+			</a>
+		</div>
+	</main>
+</Layout>
